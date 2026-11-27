@@ -288,7 +288,9 @@ function normalizeMenuItem(id, raw) {
     if (parent === undefined)
         parent = id.indexOf(".") >= 0 ? id.split(".").slice(0, -1).join(".") : "root"
     if (id === "root") parent = ""
-    var kind = value.action ? "action" : (value.target ? "link" : "menu")
+    // A provider fills this entry's children. The Apps row also carries a dock
+    // action; opening it should show that list, not run the action.
+    var kind = value.provider ? "menu" : (value.action ? "action" : (value.target ? "link" : "menu"))
     return {
         id: id,
         parent: parent,

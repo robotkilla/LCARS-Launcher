@@ -47,6 +47,8 @@ assert(jsonc.length === 4, "parseMenuJsonc strips comments and trailing commas, 
 var lock = null
 for (var i = 0; i < jsonc.length; i++) if (jsonc[i].id === "system.lock") lock = jsonc[i]
 assert(lock && lock.kind === "action" && lock.parent === "system", "dotted ids infer parent and action kind")
+var appsWithAction = M.parseMenuJsonc('{"apps":{"label":"Apps","provider":"apps","action":"omarchy-shell omarchy.dock apps"}}')
+assert(appsWithAction[0].kind === "menu" && appsWithAction[0].provider === "apps", "a provider row stays a menu when it also has an action")
 
 var merged = M.mergeMenuSources(jsonc, [{ id: "about", label: "About Omarchy", action: "omarchy-launch-about" }])
 assert(merged.items.about.label === "About Omarchy", "user JSONC overrides default label")
