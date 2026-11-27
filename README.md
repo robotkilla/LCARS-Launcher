@@ -1,10 +1,20 @@
 # LCARS Launcher
 
-Fullscreen launcher for Omarchy Quattro (`robotkilla.lcars-launcher`). Classic LCARS chrome — wide left rail, elbow caps, and square-cut bars — in the palette from [thelcars.com](https://www.thelcars.com/). It is an `overlay` plugin and runs inside the `omarchy-shell` process that is already on the desktop.
+Floating launcher for Omarchy Quattro (`robotkilla.lcars-launcher`). Classic LCARS chrome — wide left rail, elbow caps, and square-cut bars — in the palette from [thelcars.com](https://www.thelcars.com/). It is an `overlay` plugin and runs inside the `omarchy-shell` process that is already on the desktop.
 
 It walks the same system menu as stock Omarchy, including `~/.config/omarchy/extensions/omarchy-menu.jsonc`, and lists installed applications. Typing searches the menu you are in and everything under it. Favorites and frecency are kept between sessions.
 
 The upper rail shows the hostname from `/etc/hostname`, the clock, and the IPv4 address of the default route.
+
+The desktop around the card is covered by a light dim. Hyprland blurs that area when blur is enabled and this layer rule is set:
+
+```lua
+hl.layer_rule({
+  match = { namespace = "^lcars-launcher$" },
+  blur = true,
+  ignore_alpha = 0.02,
+})
+```
 
 ## Requirements
 

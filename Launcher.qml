@@ -89,7 +89,10 @@ Item {
     readonly property int frameGap: 8
     readonly property int contentPad: 64
     readonly property int contentWidth: 800
-    readonly property int frameMargin: 10
+    readonly property int frameMargin: 0
+    // The layer stays full-screen so it can take the keyboard. Only this card is painted.
+    readonly property int floatWidth: railWidth + contentPad + contentWidth + 48
+    readonly property int floatHeight: 980
 
     FontLoader {
         id: antonioRegular
@@ -780,6 +783,8 @@ Item {
             right: true
         }
         color: "transparent"
+        // Opaque would make Hyprland skip the blur behind this surface.
+        surfaceFormat.opaque: false
         WlrLayershell.namespace: "lcars-launcher"
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: root.opened ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
@@ -792,14 +797,26 @@ Item {
         }
 
         Rectangle {
+            // Alpha has to sit above the Hyprland layer rule's ignore_alpha
+            // or the desktop behind this scrim stays sharp.
             anchors.fill: parent
-            color: root.bg
             visible: root.opened
+            color: Qt.rgba(0, 0, 0, 0.1)
+        }
 
-            MouseArea {
-                anchors.fill: parent
-                onClicked: root.dismiss()
-            }
+        MouseArea {
+            anchors.fill: parent
+            enabled: root.opened
+            onClicked: root.dismiss()
+        }
+
+        Rectangle {
+            id: card
+            visible: root.opened
+            color: root.bg
+            anchors.centerIn: parent
+            width: Math.min(root.floatWidth, Math.max(root.railWidth + 320, parent.width - 64))
+            height: Math.min(root.floatHeight, Math.max(640, parent.height - 80))
 
             Item {
                 id: frame
@@ -1188,7 +1205,7 @@ Item {
                                 anchors.rightMargin: 12
                                 anchors.verticalCenter: parent.verticalCenter
                                 height: 28
-                                color: root.almondCreme
+                                color: Qt.rgba(root.trueMauve.r, root.trueMauve.g, root.trueMauve.b, 0.7)
                                 font.family: root.lcarsFont
                                 font.pixelSize: 26
                                 font.weight: Font.Normal
