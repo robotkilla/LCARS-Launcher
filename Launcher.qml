@@ -84,6 +84,7 @@ Item {
 
     readonly property int railWidth: 200
     readonly property int barHeight: 24
+    readonly property int topBarCap: 22
     readonly property int elbowRadius: 124
     readonly property int innerRadius: 48
     readonly property int frameGap: 8
@@ -879,6 +880,7 @@ Item {
                         id: clockLabel
                         anchors.top: parent.top
                         anchors.right: parent.right
+                        anchors.rightMargin: root.topBarCap
                         text: root.clockText
                         color: root.orange
                         font.family: root.lcarsFont
@@ -919,6 +921,7 @@ Item {
                         anchors.top: banner.bottom
                         anchors.topMargin: 6
                         anchors.right: parent.right
+                        anchors.rightMargin: root.topBarCap
                         spacing: 22
 
                         Text {
@@ -960,6 +963,7 @@ Item {
                         anchors.top: ipRow.bottom
                         anchors.topMargin: 2
                         anchors.right: parent.right
+                        anchors.rightMargin: root.topBarCap
                         spacing: 22
 
                         Repeater {
@@ -1001,7 +1005,7 @@ Item {
                             { width: 22, color: root.orange },
                             { width: 86, color: root.africanViolet },
                             { fill: true, color: root.africanViolet },
-                            { width: 22, color: root.red }
+                            { width: root.topBarCap, color: root.red }
                         ]
                     }
 
